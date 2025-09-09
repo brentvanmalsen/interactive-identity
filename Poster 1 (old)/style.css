@@ -1,0 +1,107 @@
+/* Canvas: hele poster zichtbaar, geen scroll */
+html,body{height:100%; margin:0; overflow:hidden; background:#000;}
+.stage{
+  position:relative; height:100vh; width:100%;
+  display:flex; justify-content:center; align-items:center;
+  background:#111;
+}
+.poster{ max-height:100%; max-width:100%; object-fit:contain; }
+
+/* Klikzones (pas percentages desnoods bij) */
+.hit{ position:absolute; border:0; background:transparent; cursor:pointer; }
+.hit:focus-visible{ outline:2px dashed #fff }
+
+/* shirt midden */
+#shirt{ left:35%; top:45%; width:28%; height:25%; }
+/* zwembrillen onder */
+#goggles{ left:30%; bottom:6%; width:40%; height:10%; }
+/* vlag linksachter (dicht bij de rand) */
+#flag{ left:12%; top:24%; width:30%; height:12%; }
+
+/* Effectlaag */
+#fx{ position:absolute; inset:0; pointer-events:none; }
+
+/* Shirt → bubbel + bal */
+.bubble{
+  position:absolute; width:36px; height:36px; border-radius:50%;
+  background: radial-gradient(#fff 20%, #d8f3ff 70%);
+  box-shadow: inset 0 0 10px #ffffffaa, 0 4px 8px #0002;
+  animation: rise 6s linear forwards;
+  pointer-events:auto; cursor:pointer;
+}
+.bubble::after{
+  content:""; position:absolute; inset:6px; border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 35%, #fff 0 35%, transparent 36%),
+    radial-gradient(circle at 70% 65%, #fff 0 35%, transparent 36%),
+    conic-gradient(#1a2836 0 60deg, #fff 0 120deg, #1a2836 0 180deg,
+                   #fff 0 240deg, #1a2836 0 300deg, #fff 0 360deg);
+}
+@keyframes rise{
+  from{ transform:translateY(0) scale(.9); opacity:.95 }
+  to  { transform:translateY(-110vh) scale(1.05); opacity:.1 }
+}
+.ball{
+  position:absolute; width:40px; height:40px; border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 35%, #fff 0 35%, transparent 36%),
+    radial-gradient(circle at 70% 65%, #fff 0 35%, transparent 36%),
+    conic-gradient(#1a2836 0 60deg, #fff 0 120deg, #1a2836 0 180deg,
+                   #fff 0 240deg, #1a2836 0 300deg, #fff 0 360deg);
+  box-shadow: inset 0 -6px 12px #0004, 0 6px 12px #0006;
+  will-change: transform;
+}
+
+/* Zwembrillen → ripples */
+.ripple{
+  position:absolute; width:20px; height:20px; border-radius:50%;
+  border:3px solid rgba(255,255,255,.85); opacity:.85;
+  animation: ripple .9s ease-out forwards;
+}
+@keyframes ripple{
+  from{ transform:translate(-50%,-50%) scale(.3); opacity:.9 }
+  to  { transform:translate(-50%,-50%) scale(5);  opacity:0 }
+}
+.splash{
+  position:absolute; width:8px; height:14px; border-radius:8px 8px 0 0;
+  background:#fff; transform-origin:50% 100%;
+  animation:splash .8s ease-out forwards;
+}
+@keyframes splash{
+  0%{ transform:translate(-50%,-50%) rotate(0) translateY(0); opacity:1 }
+  100%{ transform:translate(-50%,-120%) rotate(var(--rot)) translateY(-30px); opacity:0 }
+}
+
+/* Vlag → wave + confetti (GEKNIPT BINNEN HITBOX) */
+.flag-mask{
+  position:absolute;
+  overflow:hidden;            /* <-- belangrijk: knipt alles binnen box */
+  border-radius:12px;
+  pointer-events:none;        /* fx moet klik niet blokkeren */
+}
+.flag-wave{
+  position:absolute; inset:0;
+  background: linear-gradient(#e74c3c 0 30%, #f1c40f 30% 70%, #e74c3c 70% 100%);
+  opacity:.75;
+  animation: wave 0.8s ease-in-out 2 alternate;
+}
+@keyframes wave{
+  from{ transform:skewX(-6deg) }
+  to  { transform:skewX(6deg) }
+}
+.confetti{
+  position:absolute; width:8px; height:6px; border-radius:2px;
+  background: var(--col);
+  animation: fall 1.2s linear forwards;
+}
+@keyframes fall{
+  from{ transform:translateY(0) }
+  to  { transform:translateY(40px); opacity:0 }
+}
+
+/* Hint */
+.hint{
+  position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+  background:#0009; color:#fff; padding:6px 10px; border-radius:10px;
+  font-size:13px;
+}
