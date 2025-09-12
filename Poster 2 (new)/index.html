@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Balance with Mom – stick</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="wrap">
+        <h1>Balance with Mom</h1>
+        <p class="hint">
+            Move your mouse to keep the <strong>balance bar</strong> level. In the middle, you are <em>Present with
+                Mom</em>.
+            <kbd>R</kbd> reset.
+        </p>
+
+        <section id="stage" class="stage" aria-label="Balansspel">
+            <div class="edge edge-left">Overthinking</div>
+            <div class="edge edge-right">Drifting Away</div>
+            <div class="gold"></div>
+
+            <div id="stick" class="stick" role="img" aria-label="Balans-stok">
+                <div class="pivot" aria-hidden="true"></div>
+            </div>
+
+            <div class="hud">
+                <span id="time">0.0s in balans</span>
+                <span id="angle">hoek 0°</span>
+            </div>
+
+            <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+                <div class="card">
+                    <h2 id="overTitle">Balans verloren</h2>
+                    <p>Druk op R om opnieuw te starten.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
